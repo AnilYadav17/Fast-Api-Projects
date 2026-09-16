@@ -10,3 +10,4 @@
 - 2026-12-14: FastAPI & SQLAlchemy practice
 - 2026-09-16 (1): Daily practice
 - 2026-09-16 (1): Daily practice
+- 2026-09-16 (2): Daily practice
