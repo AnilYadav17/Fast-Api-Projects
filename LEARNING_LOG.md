@@ -29,3 +29,4 @@
 - 2026-09-24 (2): Daily practice
 - 2026-09-25 (1): Daily practice
 - 2026-09-25 (2): Daily practice
+- 2026-09-26 (1): Daily practice
