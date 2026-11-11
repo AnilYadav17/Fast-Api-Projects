@@ -121,3 +121,4 @@
 - 2026-11-09 (2): Daily practice
 - 2026-11-10 (1): Daily practice
 - 2026-11-10 (2): Daily practice
+- 2026-11-11 (1): Daily practice
