@@ -160,3 +160,4 @@
 - 2026-11-29 (1): Daily practice
 - 2026-11-29 (2): Daily practice
 - 2026-11-30 (1): Daily practice
+- 2026-11-30 (2): Daily practice
