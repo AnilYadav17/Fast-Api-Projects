@@ -6,3 +6,4 @@
 - 2026-12-07: FastAPI & SQLAlchemy practice
 - 2026-12-08: FastAPI & SQLAlchemy practice
 - 2026-12-09: FastAPI & SQLAlchemy practice
+- 2026-12-13: FastAPI & SQLAlchemy practice
