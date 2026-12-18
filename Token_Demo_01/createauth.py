@@ -1,0 +1,47 @@
+from sqlalchemy.util import to_list
+from datetime import datetime,timedelta,timezone
+from jose import jwt,JWTError
+from fastapi import HTTPException,Depends
+from fastapi.security import HTTPBearer,HTTPAuthorizationCredentials
+from sqlalchemy.orm import Session
+from database import get_db
+from models import User
+
+SECRET_KEY = "Hiii Anil"
+ALGORITHM = "HS256" 
+security = HTTPBearer()
+
+
+#Generate Token
+def create_access_token(username,role):
+    payload ={
+        "sub" : username,
+        "role" : role,
+        "exp" : datetime.now(timezone.utc) + timedelta(minutes=30)
+    }
+    token = jwt.encode(payload,SECRET_KEY,algorithm=ALGORITHM)
+    return token
+
+#Identify current user
+def get_current_user(credentials:HTTPAuthorizationCredentials = Depends(security),db:Session = Depends(get_db)):
+    token = credentials.credentials
+    try:
+        payload = jwt.decode(token,SECRET_KEY,algorithms=[ALGORITHM])
+        username = payload.get("sub")
+        if username is None:
+            raise HTTPException(status_code=401,detail="Invalid Token")
+    except JWTError:
+        raise HTTPException(status_code=401,detail="Invalid Token")
+
+    user = db.query(User).filter(User.username == username).first()
+    if not user:
+        raise HTTPException(status_code=404,detail="User not found")
+    return user    
+
+# Role Based Authorization
+def role_required(required_role):
+    def check_role(current_user=Depends(get_current_user)):
+        if current_user.role != required_role:
+            raise HTTPException(status_code=403,detail="Access Forbidden!")
+        return current_user
+    return check_role
