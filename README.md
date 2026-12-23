@@ -25,3 +25,8 @@ A collection of hands-on Python backend projects built with **FastAPI**, **SQLAl
 | `day_11_dao_and_service_one_to_many` | Layered One-to-Many with DAO & Service layers |
 | `day_11_layerd_many_to_many` | Layered Many-to-Many (`Employee` ↔ `Project`) with nested schemas |
 | `Token_Demo_01` | JWT authentication & role-based access (`admin`, `hr`, `employee`) |
+
+## Running Locally
+```bash
+uvicorn main:app --reload
+```
